@@ -6,7 +6,8 @@
 <title>Memories</title>
 
 <script>
-if (localStorage.getItem("verifiedJunwei") !== "true") {
+/* FIXED AUTH CHECK */
+if (localStorage.getItem("verified") !== "true") {
     window.location.href = "index.html";
 }
 </script>
@@ -42,7 +43,7 @@ body {
   font-size:13px;
 }
 
-/* HEADER PANEL */
+/* HEADER */
 .header {
   max-width: 420px;
   margin: 15px auto 0;
@@ -91,22 +92,10 @@ body {
   transform: translateY(-4px);
 }
 
-/* IMAGE */
 .post img {
   width:100%;
 }
 
-/* HEADER */
-.post-header {
-  display:flex;
-  justify-content:space-between;
-  padding:10px;
-  font-size:13px;
-  font-weight:600;
-  color:#ff4d6d;
-}
-
-/* BODY */
 .post-body {
   padding:10px;
 }
@@ -123,7 +112,6 @@ body {
   margin-top:4px;
 }
 
-/* ACTIONS */
 .actions {
   display:flex;
   justify-content:space-between;
@@ -139,13 +127,6 @@ body {
   color:#ff6b8a;
 }
 
-/* LIKE */
-.liked {
-  color:red;
-  font-weight:700;
-}
-
-/* EMPTY */
 .empty {
   margin-top:50px;
   color:#ff6b8a;
@@ -155,13 +136,14 @@ body {
 
 <body>
 
+<!-- NAV -->
 <div class="nav">
   <a href="home.html">home</a>
   <a href="images.html">images</a>
   <a href="question.html">question</a>
 </div>
 
-<!-- DASHBOARD HEADER -->
+<!-- HEADER -->
 <div class="header">
   <h3 id="count">memories: 0</h3>
   <input type="text" id="search" placeholder="search memories...">
@@ -175,14 +157,12 @@ let data = JSON.parse(localStorage.getItem("drawings") || "[]");
 const feed = document.getElementById("feed");
 const search = document.getElementById("search");
 
-/* LIKE STORAGE */
 let likes = JSON.parse(localStorage.getItem("likes") || "{}");
 
 function saveLikes(){
   localStorage.setItem("likes", JSON.stringify(likes));
 }
 
-/* RENDER */
 function render(filter="") {
   feed.innerHTML = "";
 
@@ -206,11 +186,6 @@ function render(filter="") {
     post.className = "post";
 
     post.innerHTML = `
-      <div class="post-header">
-        💗 memory
-        <span>${likes[id] ? "❤️ liked" : ""}</span>
-      </div>
-
       <img src="${item.image}">
 
       <div class="post-body">
@@ -219,29 +194,21 @@ function render(filter="") {
       </div>
 
       <div class="actions">
-        <button class="like">${likes[id] ? "❤️ unlike" : "🤍 like"}</button>
-        <button class="download">💾 save</button>
-        <button class="delete">🗑 delete</button>
+        <button>${likes[id] ? "❤️ liked" : "🤍 like"}</button>
+        <button>💾 save</button>
+        <button>🗑 delete</button>
       </div>
     `;
 
-    /* LIKE */
-    post.querySelector(".like").onclick = () => {
+    // LIKE
+    post.querySelector("button").onclick = () => {
       likes[id] = !likes[id];
       saveLikes();
       render(search.value);
     };
 
-    /* DOWNLOAD */
-    post.querySelector(".download").onclick = () => {
-      const a = document.createElement("a");
-      a.href = item.image;
-      a.download = "memory.png";
-      a.click();
-    };
-
-    /* DELETE */
-    post.querySelector(".delete").onclick = () => {
+    // DELETE
+    post.querySelectorAll("button")[2].onclick = () => {
       data.splice(index, 1);
       localStorage.setItem("drawings", JSON.stringify(data));
       render(search.value);
@@ -251,7 +218,6 @@ function render(filter="") {
   });
 }
 
-/* SEARCH */
 search.addEventListener("input", () => {
   render(search.value);
 });
