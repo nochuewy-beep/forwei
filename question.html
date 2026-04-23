@@ -1,229 +1,229 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>wei</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memories</title>
 
 <script>
-if (localStorage.getItem("verifiedJunwei") !== "true") {
+/* FIXED AUTH CHECK */
+if (localStorage.getItem("verified") !== "true") {
     window.location.href = "index.html";
 }
 </script>
 
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+
 <style>
-* {
-  box-sizing: border-box;
-}
-
 body {
-  font-family: 'Quicksand', sans-serif;
   margin: 0;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
-  background: linear-gradient(135deg, #ffe6f0, #ffeef7, #fff7fb);
+  font-family: 'Quicksand', sans-serif;
+  background: linear-gradient(135deg, #ffe6f0, #fff0f5);
 }
 
-/* CARD */
-.card {
-  width: 100%;
-  max-width: 460px;
+/* NAV */
+.nav {
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  padding:15px;
+  position:sticky;
+  top:0;
+  background:rgba(255,255,255,0.65);
+  backdrop-filter:blur(10px);
+  z-index:10;
+}
+
+.nav a {
+  text-decoration:none;
+  background:rgba(255,105,135,0.85);
+  color:white;
+  padding:8px 14px;
+  border-radius:999px;
+  font-size:13px;
+}
+
+/* HEADER */
+.header {
+  max-width: 420px;
+  margin: 15px auto 0;
+  padding: 12px;
   background: rgba(255,255,255,0.75);
-  backdrop-filter: blur(18px);
-  border-radius: 28px;
-  padding: 28px 22px;
-  box-shadow: 0 20px 50px rgba(0,0,0,0.12);
-  text-align: center;
-  animation: popIn 0.5s ease;
+  border-radius: 14px;
+  text-align:center;
+  box-shadow:0 8px 20px rgba(0,0,0,0.05);
 }
 
-@keyframes popIn {
-  from { transform: scale(0.95); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
-}
-
-/* TITLE */
-h1 {
-  font-size: 22px;
-  margin-bottom: 18px;
+.header h3 {
+  margin: 0;
   color: #ff4d6d;
-  font-weight: 700;
-  line-height: 1.3;
-}
-
-/* BUTTONS */
-.buttons {
-  display: flex;
-  gap: 12px;
-  justify-content: center;
-  flex-wrap: wrap;
-  margin-bottom: 18px;
-}
-
-button {
-  border: none;
-  padding: 12px 20px;
-  border-radius: 999px;
   font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: 0.2s ease;
-  box-shadow: 0 8px 18px rgba(0,0,0,0.1);
 }
 
-button:active {
-  transform: scale(0.96);
+.header input {
+  margin-top:8px;
+  width:100%;
+  padding:8px;
+  border-radius:10px;
+  border:1px solid #eee;
 }
 
-#yesBtn {
-  background: linear-gradient(135deg, #7cf7b1, #4ad991);
-  color: white;
+/* FEED */
+.feed {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:16px;
+  padding:20px;
 }
 
-#noBtn {
-  background: linear-gradient(135deg, #ff7b9c, #ff4d6d);
-  color: white;
+/* POST */
+.post {
+  width:100%;
+  max-width:420px;
+  background:rgba(255,255,255,0.9);
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+  transition:0.2s;
 }
 
-/* IMAGE */
-img {
-  width: 100%;
-  max-width: 220px;
-  margin-top: 10px;
-  border-radius: 18px;
-  box-shadow: 0 12px 25px rgba(0,0,0,0.15);
-  animation: float 3s ease-in-out infinite;
+.post:hover {
+  transform: translateY(-4px);
 }
 
-@keyframes float {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
+.post img {
+  width:100%;
 }
 
-/* MESSAGE */
-#noMsg {
-  margin-top: 14px;
-  font-size: 15px;
-  color: #ff4d6d;
-  font-weight: 600;
-  min-height: 20px;
-  transition: 0.25s ease;
+.post-body {
+  padding:10px;
 }
 
-/* BACK BUTTON */
-.iosBack {
-  position: fixed;
-  top: 18px;
-  left: 18px;
-  width: 44px;
-  height: 44px;
-  border-radius: 999px;
-  background: rgba(255,255,255,0.8);
-  backdrop-filter: blur(12px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 18px;
-  color: #ff4d6d;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-  cursor: pointer;
-  transition: 0.2s ease;
+.caption {
+  font-size:14px;
+  font-weight:600;
+  color:#ff4d6d;
 }
 
-.iosBack:hover {
-  transform: scale(1.08);
+.date {
+  font-size:11px;
+  color:#999;
+  margin-top:4px;
 }
 
-/* MOBILE */
-@media (max-width: 480px) {
-  h1 {
-    font-size: 18px;
-  }
+.actions {
+  display:flex;
+  justify-content:space-between;
+  padding:10px;
+  border-top:1px solid rgba(0,0,0,0.05);
+}
 
-  .card {
-    padding: 22px 18px;
-  }
+.actions button {
+  border:none;
+  background:none;
+  cursor:pointer;
+  font-size:13px;
+  color:#ff6b8a;
+}
 
-  button {
-    width: 100%;
-    max-width: 180px;
-  }
+.empty {
+  margin-top:50px;
+  color:#ff6b8a;
 }
 </style>
 </head>
 
 <body>
 
-<div class="iosBack" onclick="goBack()">←</div>
-
-<div class="card">
-  <h1>wei, do you love me? >_<</h1>
-
-  <div class="buttons">
-    <button id="yesBtn">yes</button>
-    <button id="noBtn">no </button>
-  </div>
-
-  <img id="catGif"
-    src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExcmJzem1wYmwzeXZpcXBqdDkzMzl6eTZ1Y2FwMmk5b3Yxb2ZsaHlweSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/oBzNtBLa8R38UF9jFp/giphy.gif"
-  />
-
-  <div id="noMsg"></div>
+<!-- NAV -->
+<div class="nav">
+  <a href="home.html">home</a>
+  <a href="images.html">images</a>
+  <a href="question.html">question</a>
 </div>
 
+<!-- HEADER -->
+<div class="header">
+  <h3 id="count">memories: 0</h3>
+  <input type="text" id="search" placeholder="search memories...">
+</div>
+
+<div class="feed" id="feed"></div>
+
 <script>
-function goBack() {
-  document.body.style.opacity = "0";
-  setTimeout(() => {
-    window.location.href = "index.html";
-  }, 300);
+
+let data = JSON.parse(localStorage.getItem("drawings") || "[]");
+const feed = document.getElementById("feed");
+const search = document.getElementById("search");
+
+let likes = JSON.parse(localStorage.getItem("likes") || "{}");
+
+function saveLikes(){
+  localStorage.setItem("likes", JSON.stringify(likes));
 }
 
-/* NO BUTTON LOGIC */
-const yesBtn = document.getElementById("yesBtn");
-const noBtn = document.getElementById("noBtn");
-const noMsg = document.getElementById("noMsg");
+function render(filter="") {
+  feed.innerHTML = "";
 
-let yesSize = 16;
-let clicks = 0;
-let i = 0;
+  let filtered = data.filter(item =>
+    item.caption.toLowerCase().includes(filter.toLowerCase())
+  );
 
-const msgs = [
-  "are you sure? ",
-  "no changing of minds? ",
-  "really sure? ",
-  "think again ",
-  "last chance... "
-];
+  document.getElementById("count").textContent =
+    `memories: ${filtered.length}`;
 
-noBtn.addEventListener("click", () => {
-  clicks++;
-
-  noMsg.textContent = msgs[i];
-  i = Math.min(i + 1, msgs.length - 1);
-
-  yesSize += 10;
-  yesBtn.style.fontSize = yesSize + "px";
-  yesBtn.style.transform = `scale(${1 + yesSize / 140})`;
-
-  if (clicks > 5) {
-    noBtn.style.position = "fixed";
-    noBtn.style.bottom = "20px";
-    noBtn.style.right = "20px";
+  if (filtered.length === 0) {
+    feed.innerHTML = `<p class="empty">no memories yet 🥺</p>`;
+    return;
   }
+
+  filtered.forEach((item, index) => {
+
+    const id = item.date;
+
+    const post = document.createElement("div");
+    post.className = "post";
+
+    post.innerHTML = `
+      <img src="${item.image}">
+
+      <div class="post-body">
+        <div class="caption">${item.caption}</div>
+        <div class="date">${item.date}</div>
+      </div>
+
+      <div class="actions">
+        <button>${likes[id] ? "❤️ liked" : "🤍 like"}</button>
+        <button>💾 save</button>
+        <button>🗑 delete</button>
+      </div>
+    `;
+
+    // LIKE
+    post.querySelector("button").onclick = () => {
+      likes[id] = !likes[id];
+      saveLikes();
+      render(search.value);
+    };
+
+    // DELETE
+    post.querySelectorAll("button")[2].onclick = () => {
+      data.splice(index, 1);
+      localStorage.setItem("drawings", JSON.stringify(data));
+      render(search.value);
+    };
+
+    feed.appendChild(post);
+  });
+}
+
+search.addEventListener("input", () => {
+  render(search.value);
 });
 
-yesBtn.addEventListener("click", () => {
-  document.querySelector(".card").innerHTML = `
-    <h2 style="color:#ff4d6d;">💖 i knew it! 💖</h2>
-    <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" />
-  `;
-});
+render();
+
 </script>
 
 </body>
